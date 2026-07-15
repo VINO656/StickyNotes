@@ -71,23 +71,24 @@ function App() {
         {loading && !data && (
           <div style={{
             margin: '80px auto',
-            maxWidth: '400px',
+            maxWidth: '420px',
             textAlign: 'center',
             padding: '40px',
-            background: 'rgba(21, 25, 40, 0.6)',
+            background: '#fffcf5',
             borderRadius: '24px',
-            border: '1px solid rgba(255, 255, 255, 0.1)',
+            border: '3px solid #1e293b',
+            boxShadow: '6px 6px 0px #1e293b',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             gap: '16px'
           }}>
-            <RefreshCw size={28} className="animate-spin" color="#00f2fe" style={{ animation: 'spin 1s linear infinite' }} />
-            <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: '#f0f4fc' }}>
-              Connecting to GraphQL API...
+            <RefreshCw size={32} className="animate-spin" color="#1e293b" style={{ animation: 'spin 1s linear infinite' }} />
+            <h3 style={{ fontSize: '1.2rem', fontWeight: 700, color: '#1e293b' }}>
+              Opening School Backpack... 🎒
             </h3>
-            <p style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
-              Querying `getNotes` from MongoDB (`http://localhost:5001/graphql`)
+            <p style={{ fontSize: '0.9rem', color: '#475569', fontWeight: 600 }}>
+              Fetching notes from GraphQL Server...
             </p>
           </div>
         )}

@@ -5,9 +5,11 @@ import { ApolloProvider } from '@apollo/client/react';
 import App from './App.jsx';
 import './index.css';
 
+const graphqlUri = import.meta.env.VITE_GRAPHQL_URL || (import.meta.env.PROD ? '/graphql' : 'http://localhost:5001/graphql');
+
 const client = new ApolloClient({
   link: new HttpLink({
-    uri: 'http://localhost:5001/graphql',
+    uri: graphqlUri,
   }),
   cache: new InMemoryCache({
     typePolicies: {

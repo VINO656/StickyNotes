@@ -31,7 +31,7 @@ const startServer = async () => {
 
   app.use(
     cors({
-      origin: ['http://localhost:5180', 'http://127.0.0.1:5180', 'http://localhost:5173', '*'],
+      origin: true,
       credentials: true,
     })
   );
@@ -52,6 +52,18 @@ const startServer = async () => {
       timestamp: new Date().toISOString(),
     });
   });
+
+  // Production: serve built client SPA static files if client/dist exists
+  const path = require('path');
+  const fs = require('fs');
+  const clientDistPath = path.join(__dirname, '../client/dist');
+  if (fs.existsSync(clientDistPath)) {
+    app.use(express.static(clientDistPath));
+    app.get('*', (req, res) => {
+      res.sendFile(path.join(clientDistPath, 'index.html'));
+    });
+    console.log(`[Server] Serving production static files from ${clientDistPath}`);
+  }
 
   app.listen(PORT, () => {
     console.log(`[Server] GraphQL API active at http://localhost:${PORT}/graphql`);
