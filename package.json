@@ -1,0 +1,15 @@
+{
+  "name": "sticky-notes-graphql-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Collaborative sticky notes workspace built with MERN stack and Apollo GraphQL",
+  "scripts": {
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "dev": "npx concurrently \"npm run dev:server\" \"npm run dev:client\"",
+    "build": "npm run build --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
